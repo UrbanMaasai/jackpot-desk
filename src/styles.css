@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+
+  --color-paper: #f3efe6;
+  --color-sheet: #e6dfd0;
+  --color-ink: #14241c;
+  --color-mute: #3d5248;
+  --color-felt: #1b4332;
+  --color-felt-deep: #10281e;
+  --color-cream: #f7f3ea;
+  --color-gold: #a6853d;
+  --color-line: #d5cdb8;
+  --color-rust: #8f3b2c;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-mute);
+  }
+
+  input[type="range"] {
+    accent-color: var(--color-felt);
+    width: 100%;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-felt);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #d5e4da;
+    color: var(--color-ink);
+  }
+}
+
+.chev {
+  transition: transform 150ms ease;
+}
+
+details[open] .chev {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
