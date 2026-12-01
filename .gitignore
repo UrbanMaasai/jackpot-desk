@@ -1,5 +1,4 @@
 node_modules/
-.grok/
 .vercel/
 dist/
 .output/
@@ -10,3 +9,10 @@ dist/
 screenshots/
 artifacts/
 .DS_Store
+
+# Runtime state. Keep the auth flag and the og skill, which the test suite reads.
+.grok/*
+!.grok/app-env.json
+!.grok/skills/
+.grok/skills/*
+!.grok/skills/og/
